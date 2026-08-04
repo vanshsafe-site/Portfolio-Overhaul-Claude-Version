@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0">
+
+    <title>
+        Resume | Vansh Garg — Developer & AI Enthusiast
+    </title>
+
+    <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png">
+    <link rel="apple-touch-icon" href="apple-touch-icon.png">
+
+    <meta name="description"
+          content="Download the resume of Vansh Garg, a Computer Science & Engineering diploma student and developer specializing in AI, web development and prompt engineering.">
+
+    <meta name="author" content="Vansh Garg">
+    <meta name="robots" content="index, follow">
+
+    <link rel="canonical" href="https://vanshgarg.vercel.app/resume.html">
+
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Resume | Vansh Garg — Developer & AI Enthusiast">
+    <meta property="og:description" content="Download the resume of Vansh Garg, a Computer Science & Engineering diploma student and developer specializing in AI, web development and prompt engineering.">
+    <meta property="og:url" content="https://vanshgarg.vercel.app/resume.html">
+    <meta property="og:image" content="https://vanshgarg.vercel.app/assets/images/profile.jpg">
+    <meta property="og:site_name" content="Vansh Garg Portfolio">
+
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Resume | Vansh Garg — Developer & AI Enthusiast">
+    <meta name="twitter:description" content="Download the resume of Vansh Garg, a Computer Science & Engineering diploma student and developer specializing in AI, web development and prompt engineering.">
+    <meta name="twitter:image" content="https://vanshgarg.vercel.app/assets/images/profile.jpg">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link
+        rel="stylesheet"
+        href="css/style.css">
+
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+
+    <nav class="navbar">
+
+        <div class="container">
+
+            <a
+                href="index.html"
+                class="logo">
+
+                Vansh Garg
+
+            </a>
+
+            <ul class="nav-links">
+                <li><a href="projects.html">Projects</a></li>
+                <li><a href="ventures.html">Ventures</a></li>
+                <li><a href="achievements.html">Achievements</a></li>
+                <li><a href="resume.html">Resume</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+
+            <button id="theme-toggle" aria-label="Toggle dark/light theme">
+                Theme
+            </button>
+
+        </div>
+
+    </nav>
+
+    <!-- HERO -->
+
+    <!-- HERO -->
+
+<section class="hero">
+
+    <div class="container">
+
+        <h1 style="text-align:center;">
+            My Resume
+        </h1>
+
+        <p style="text-align:center;">
+
+            Click below to download a rough version
+            of my resume.
+
+        </p>
+
+        <div
+            style="
+            display:flex;
+            gap:1rem;
+            justify-content:center;
+            flex-wrap:wrap;">
+
+            <button
+                id="download-pdf"
+                class="btn btn-primary">
+
+                Download PDF
+
+            </button>
+
+            <button
+                id="download-docx"
+                class="btn">
+
+                Download DOCX
+
+            </button>
+
+        </div>
+
+    </div>
+
+</section>
+
+    <!-- Hidden Resume Container -->
+
+    <div
+        id="resume-template"
+        style="
+        display:none;
+        background:white;
+        color:black;
+        padding:40px;
+        max-width:900px;
+        margin:auto;">
+
+    </div>
+
+    <!-- LIBRARIES -->
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+    <script src="js/supabase.js"></script>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+
+    <script src="https://unpkg.com/docx@8.5.0/build/index.umd.js"></script>
+
+    <!-- APP -->
+
+    <script src="js/app.js"></script>
+
+    <script src="js/resume.js"></script>
+
+</body>
+
+</html>
