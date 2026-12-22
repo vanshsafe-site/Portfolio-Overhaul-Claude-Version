@@ -49,9 +49,16 @@ function initAboutWalkingStage() {
     controls.update();
 
     // Studio Lighting
-    const hemiLight = new THREE.HemisphereLight(0xffffff, 0x2a354d, 1.25);
+    const ambientLight = new THREE.AmbientLight(0xffffff, 1.2);
+    scene.add(ambientLight);
+
+    const hemiLight = new THREE.HemisphereLight(0xffffff, 0x3a4a6b, 1.4);
     hemiLight.position.set(0, 10, 0);
     scene.add(hemiLight);
+
+    const frontLight = new THREE.DirectionalLight(0xffffff, 1.8);
+    frontLight.position.set(0, 2.5, 5);
+    scene.add(frontLight);
 
     const keyLight = new THREE.DirectionalLight(0xffffff, 2.0);
     keyLight.position.set(3.5, 6, 4);
@@ -141,10 +148,28 @@ function initAboutWalkingStage() {
                     mixer.update(0);
                 }
 
-                // Ground the model after initial animation pose is applied
+                // Ground the model using actual skinned vertex positions
                 fbx.updateMatrixWorld(true);
-                box.setFromObject(fbx);
-                fbx.position.y -= box.min.y;
+                let minY = Infinity;
+                const tempVec = new THREE.Vector3();
+                fbx.traverse((child) => {
+                    if (child.isSkinnedMesh && child.geometry) {
+                        const posAttr = child.geometry.attributes.position;
+                        const step = Math.max(1, Math.floor(posAttr.count / 1500));
+                        for (let i = 0; i < posAttr.count; i += step) {
+                            tempVec.fromBufferAttribute(posAttr, i);
+                            child.boneTransform(i, tempVec);
+                            tempVec.applyMatrix4(child.matrixWorld);
+                            if (tempVec.y < minY) minY = tempVec.y;
+                        }
+                    } else if (child.isMesh && !child.isSkinnedMesh) {
+                        const meshBox = new THREE.Box3().setFromObject(child);
+                        if (meshBox.min.y < minY) minY = meshBox.min.y;
+                    }
+                });
+                if (Number.isFinite(minY)) {
+                    fbx.position.y -= minY;
+                }
 
                 if (loaderEl) {
                     loaderEl.classList.add('is-hidden');
