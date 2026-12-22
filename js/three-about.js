@@ -97,6 +97,13 @@ function initAboutWalkingStage() {
     let isPlaying = true;
     let speedMultiplier = 1.0;
 
+    if (window.location.protocol === 'file:') {
+        if (loaderEl) {
+            loaderEl.innerHTML = '<span class="loader-error">3D model requires a local/web server (blocked on file://).</span>';
+        }
+        return;
+    }
+
     const fbxLoader = new FBXLoader();
     fbxLoader.load(
         'assets/models/Walking.fbx',
@@ -137,15 +144,20 @@ function initAboutWalkingStage() {
             }
         },
         (xhr) => {
-            if (progressEl && xhr.lengthComputable) {
-                const pct = Math.round((xhr.loaded / xhr.total) * 100);
-                progressEl.textContent = `${pct}%`;
+            if (progressEl) {
+                if (xhr.lengthComputable && xhr.total > 0) {
+                    const pct = Math.round((xhr.loaded / xhr.total) * 100);
+                    progressEl.textContent = `${pct}%`;
+                } else if (xhr.loaded > 0) {
+                    const mb = (xhr.loaded / (1024 * 1024)).toFixed(1);
+                    progressEl.textContent = `${mb} MB`;
+                }
             }
         },
         (err) => {
             console.error('Error loading Walking.fbx:', err);
             if (loaderEl) {
-                loaderEl.innerHTML = '<span class="loader-error">3D Model could not be loaded.</span>';
+                loaderEl.innerHTML = '<span class="loader-error">3D Model could not be loaded. Check console for details.</span>';
             }
         }
     );
