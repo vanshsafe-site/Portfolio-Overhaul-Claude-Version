@@ -108,39 +108,46 @@ function initAboutWalkingStage() {
     fbxLoader.load(
         'assets/models/Walking.fbx',
         (fbx) => {
-            // Normalize scale to ~1.8m tall
-            const box = new THREE.Box3().setFromObject(fbx);
-            const size = new THREE.Vector3();
-            box.getSize(size);
-            const maxDim = Math.max(size.x, size.y, size.z) || 1;
-            const scale = 1.85 / maxDim;
-            fbx.scale.setScalar(scale);
+            try {
+                // Normalize scale to ~1.85m tall
+                const box = new THREE.Box3().setFromObject(fbx);
+                const size = new THREE.Vector3();
+                box.getSize(size);
+                const maxDim = Math.max(size.x, size.y, size.z) || 1;
+                const scale = 1.85 / maxDim;
+                fbx.scale.setScalar(scale);
 
-            // Recompute bounding box after scaling to place feet on y = 0
-            box.setFromObject(fbx);
-            const center = new THREE.Vector3();
-            box.getCenter(center);
-            fbx.position.x -= center.x;
-            fbx.position.z -= center.z;
-            fbx.position.y -= box.min.y;
+                // Recompute bounding box after scaling to place feet on y = 0
+                box.setFromObject(fbx);
+                const center = new THREE.Vector3();
+                box.getCenter(center);
+                fbx.position.x -= center.x;
+                fbx.position.z -= center.z;
+                fbx.position.y -= box.min.y;
 
-            fbx.traverse((child) => {
-                if (child.isMesh) {
-                    child.castShadow = true;
-                    child.receiveShadow = true;
+                fbx.traverse((child) => {
+                    if (child.isMesh) {
+                        child.castShadow = true;
+                        child.receiveShadow = true;
+                    }
+                });
+
+                scene.add(fbx);
+
+                if (fbx.animations && fbx.animations.length > 0) {
+                    mixer = new THREE.AnimationMixer(fbx);
+                    action = mixer.clipAction(fbx.animations[0]);
+                    action.play();
                 }
-            });
 
-            scene.add(fbx);
-
-            if (fbx.animations && fbx.animations.length > 0) {
-                mixer = new THREE.AnimationMixer(fbx);
-                action = mixer.clipAction(fbx.animations[0]);
-                action.play();
-            }
-
-            if (loaderEl) {
-                loaderEl.classList.add('is-hidden');
+                if (loaderEl) {
+                    loaderEl.classList.add('is-hidden');
+                }
+            } catch (err) {
+                console.error('Error initializing Walking.fbx:', err);
+                if (loaderEl) {
+                    loaderEl.innerHTML = `<span class="loader-error">3D init error: ${err.message}</span>`;
+                }
             }
         },
         (xhr) => {
