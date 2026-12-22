@@ -138,7 +138,13 @@ function initAboutWalkingStage() {
                     mixer = new THREE.AnimationMixer(fbx);
                     action = mixer.clipAction(fbx.animations[0]);
                     action.play();
+                    mixer.update(0);
                 }
+
+                // Ground the model after initial animation pose is applied
+                fbx.updateMatrixWorld(true);
+                box.setFromObject(fbx);
+                fbx.position.y -= box.min.y;
 
                 if (loaderEl) {
                     loaderEl.classList.add('is-hidden');
