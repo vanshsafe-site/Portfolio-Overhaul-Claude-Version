@@ -44,6 +44,15 @@
 
     <link rel="stylesheet" href="css/style.css">
 
+    <script type="importmap">
+    {
+        "imports": {
+            "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+            "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
+        }
+    }
+    </script>
+
     <script type="application/ld+json">
     {
         "@context": "https://schema.org",
@@ -87,9 +96,14 @@
                 <li><a href="contact.html">Contact</a></li>
             </ul>
 
-            <button id="theme-toggle" aria-label="Toggle dark/light theme">
-                Theme
-            </button>
+            <div class="nav-actions">
+                <button id="theme-toggle" aria-label="Toggle dark/light theme">
+                    Theme
+                </button>
+                <button class="nav-toggle" aria-label="Toggle navigation menu" aria-expanded="false">
+                    ☰
+                </button>
+            </div>
 
         </div>
     </nav>
@@ -98,6 +112,7 @@
 
     <!-- HERO -->
     <section class="hero">
+        <canvas id="hero-3d-canvas" aria-hidden="true"></canvas>
 
         <div class="container">
 
@@ -249,5 +264,14 @@
    <script src="js/beautify.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="js/app.js"></script>
+<script type="module" src="js/three-bg.js"></script>
+<script>
+document.querySelector('.nav-toggle')?.addEventListener('click', function () {
+    const links = document.querySelector('.nav-links');
+    if (!links) return;
+    const isOpen = links.classList.toggle('is-open');
+    this.setAttribute('aria-expanded', String(isOpen));
+});
+</script>
 </body>
 </html>
