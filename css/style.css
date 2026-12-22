@@ -1193,6 +1193,7 @@ footer p {
         z-index: 999;
     }
 
+    .navbar .nav-links.nav-open,
     .navbar .nav-links.is-open {
         display: flex;
     }
