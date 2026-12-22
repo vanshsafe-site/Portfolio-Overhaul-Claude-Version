@@ -35,7 +35,7 @@ function initAboutWalkingStage() {
         0.1,
         1000
     );
-    const defaultCamPos = new THREE.Vector3(0, 1.55, 4.1);
+    const defaultCamPos = new THREE.Vector3(-2.6, 1.55, 3.15);
     camera.position.copy(defaultCamPos);
 
     const controls = new OrbitControls(camera, canvas);
