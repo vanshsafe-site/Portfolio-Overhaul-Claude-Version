@@ -96,14 +96,9 @@
                 <li><a href="contact.html">Contact</a></li>
             </ul>
 
-            <div class="nav-actions">
-                <button id="theme-toggle" aria-label="Toggle dark/light theme">
-                    Theme
-                </button>
-                <button class="nav-toggle" aria-label="Toggle navigation menu" aria-expanded="false">
-                    ☰
-                </button>
-            </div>
+            <button id="theme-toggle" aria-label="Toggle dark/light theme">
+                Theme
+            </button>
 
         </div>
     </nav>
@@ -265,13 +260,5 @@
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="js/app.js"></script>
 <script type="module" src="js/three-bg.js"></script>
-<script>
-document.querySelector('.nav-toggle')?.addEventListener('click', function () {
-    const links = document.querySelector('.nav-links');
-    if (!links) return;
-    const isOpen = links.classList.toggle('is-open');
-    this.setAttribute('aria-expanded', String(isOpen));
-});
-</script>
 </body>
 </html>
